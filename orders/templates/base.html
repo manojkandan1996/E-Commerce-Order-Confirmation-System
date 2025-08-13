@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>E-Commerce</title>
+</head>
+<body>
+  <nav>
+    {% if user.is_authenticated %}
+      Hello {{ user.username }} |
+      <a href="{% url 'orders:place_order' %}">Place Order</a> |
+      <a href="{% url 'orders:my_orders' %}">My Orders</a> |
+      <a href="{% url 'orders:contact_admin' %}">Contact Us</a> |
+      <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>
